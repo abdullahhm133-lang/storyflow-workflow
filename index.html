@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>StoryFlow — ChatGPT → Google Flow → Muse AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="eyebrow">STORYFLOW / V1</div>
+      <h1>Story → Flow → Muse</h1>
+      <p>আপনার গল্প থেকে একই character বজায় রেখে scene prompt তৈরি করুন। প্রতিটি ধাপে approval আপনার হাতে।</p>
+      <div class="privacy"><span>●</span> Manus connection নেই · data এই browser-এই থাকে</div>
+    </header>
+
+    <section class="card progress-card">
+      <div class="progress-head"><strong id="stepLabel">ধাপ ১ / ৬</strong><span id="statusLabel">Draft</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="steps"><span class="active">Idea</span><span>Character</span><span>Scenes</span><span>Flow</span><span>Muse</span><span>Done</span></div>
+    </section>
+
+    <section id="ideaStep" class="card step-panel">
+      <div class="section-kicker">STEP 01 · আপনার idea</div>
+      <h2>গল্পের শুরুটা লিখুন</h2>
+      <label>Title<input id="titleInput" placeholder="যেমন: বৃষ্টির রাতে হারানো চিঠি" /></label>
+      <label>Story idea<textarea id="ideaInput" rows="5" placeholder="গল্পের idea, setting, mood এবং কী ঘটবে লিখুন..."></textarea></label>
+      <div class="two-col"><label>ভাষা<select id="languageInput"><option>বাংলা</option><option>English</option><option>Hindi</option></select></label><label>Format<select id="formatInput"><option>9:16 vertical</option><option>16:9 landscape</option><option>1:1 square</option></select></label></div>
+      <label>Style<input id="styleInput" value="cinematic, realistic, emotional lighting" /></label>
+      <label>Muse AI agent-এর কাজ<textarea id="museTaskInput" rows="3" placeholder="যেমন: video-তে atmospheric background music যোগ করবে"></textarea></label>
+      <button id="toCharacterBtn" class="primary">Character setup →</button>
+    </section>
+
+    <section id="characterStep" class="card step-panel hidden">
+      <div class="section-kicker">STEP 02 · CHARACTER LOCK</div>
+      <h2>একই character রাখার blueprint</h2>
+      <p class="hint">এই তথ্য প্রতিটি scene prompt-এ পুনরায় ব্যবহার হবে।</p>
+      <div class="two-col"><label>Name<input id="charName" placeholder="যেমন: Rafi" /></label><label>Age<input id="charAge" placeholder="যেমন: 24" /></label></div>
+      <div class="two-col"><label>Skin tone<input id="charSkin" placeholder="যেমন: warm brown" /></label><label>Eye color<input id="charEyes" placeholder="যেমন: dark brown" /></label></div>
+      <label>Face, hair ও body description<textarea id="charFace" rows="4" placeholder="মুখের গঠন, চুল, height, body type..."></textarea></label>
+      <label>Locked clothing & accessories<textarea id="charClothes" rows="3" placeholder="যেমন: olive jacket, white shirt, black boots, silver watch"></textarea></label>
+      <label>Master reference image URL (optional)<input id="referenceUrl" type="url" placeholder="আপনি পরে reference image-এর link দিতে পারেন" /></label>
+      <div class="approval-box"><strong>Character lock</strong><p>আপনি approve না করা পর্যন্ত scene prompt তৈরি হবে না।</p><button id="lockCharacterBtn" class="primary">Character approve & lock</button></div>
+    </section>
+
+    <section id="sceneStep" class="card step-panel hidden">
+      <div class="section-kicker">STEP 03 · SCENE PROMPTS</div>
+      <h2>Scene plan তৈরি করুন</h2>
+      <div class="two-col"><label>কতটি scene?<input id="sceneCount" type="number" min="1" max="12" value="5" /></label><label>প্রতি scene-এর দৈর্ঘ্য<input id="sceneDuration" placeholder="যেমন: 5 seconds" value="5 seconds" /></label></div>
+      <label>Additional direction<textarea id="sceneDirection" rows="3" placeholder="camera movement, narration, mood বা continuity note..."></textarea></label>
+      <button id="generateBtn" class="primary">Generate story & prompts</button>
+      <div id="apiNotice" class="notice hidden"></div>
+      <div id="resultArea" class="result-area"></div>
+    </section>
+
+    <section id="flowStep" class="card step-panel hidden">
+      <div class="section-kicker">STEP 04 · GOOGLE FLOW</div>
+      <h2>একটি scene করে তৈরি করুন</h2>
+      <p class="hint">Google Flow-এর link আপনি নিচে যোগ করে Open করতে পারবেন। Prompt copy করে নিজের browser-এ paste করুন।</p>
+      <label>Google Flow link<input id="flowUrl" type="url" placeholder="https://..." /></label>
+      <button id="saveFlowBtn" class="secondary">Save link on this device</button>
+      <div id="sceneCards" class="scene-list"></div>
+      <div class="approval-box"><strong>সব scene approve হলে</strong><p>Final video download করে Muse AI-তে পাঠানোর আগে আপনার অনুমতি লাগবে।</p><button id="toMuseBtn" class="primary">Go to Muse handoff →</button></div>
+    </section>
+
+    <section id="museStep" class="card step-panel hidden">
+      <div class="section-kicker">STEP 05 · MUSE AI HANDOFF</div>
+      <h2>Final video Muse AI-তে দিন</h2>
+      <p class="hint">Muse AI link যোগ করুন। Video upload আপনি নিজে করবেন; app শুধু brief ও checklist দেবে।</p>
+      <label>Muse AI link<input id="museUrl" type="url" placeholder="https://..." /></label>
+      <button id="saveMuseBtn" class="secondary">Save link on this device</button>
+      <label>Final video file name<input id="videoName" placeholder="final_story_video.mp4" /></label>
+      <div id="handoffBrief" class="code-box"></div>
+      <div class="button-row"><button id="copyBriefBtn" class="primary">Copy Muse brief</button><button id="openMuseBtn" class="secondary">Open Muse AI</button></div>
+      <div class="approval-box"><strong>শেষ ধাপ</strong><p>আপনার কাজ শেষ হলে final output-এর status লিখে রাখুন।</p><button id="finishBtn" class="primary">Mark as final approved</button></div>
+    </section>
+
+    <section id="doneStep" class="card step-panel hidden">
+      <div class="success-icon">✓</div><div class="section-kicker">WORKFLOW COMPLETE</div><h2>আপনার project ready</h2><p>এই browser-এর local storage-এ project status রাখা হয়েছে। নতুন project শুরু করতে নিচের button ব্যবহার করুন।</p><button id="newProjectBtn" class="primary">Start new project</button>
+    </section>
+
+    <footer><button id="exportBtn" class="text-button">Export project JSON</button><button id="resetBtn" class="text-button danger">Reset local data</button><span>No Manus login · No Manus upload</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
